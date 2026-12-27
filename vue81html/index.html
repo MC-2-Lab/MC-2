@@ -49,8 +49,7 @@
                         <a href="javascript:void(0);" @click="button1"><span class="nav-label">服务器群查看</span></a>
                         <a href="javascript:void(0);" @click="button2"><span class="nav-label">内网穿透</span></a>
                         <a href="javascript:void(0);" @click="button3"><span class="nav-label">科学上网</span></a>
-                        <a href="javascript:void(0);" @click="button4"><span class="nav-label">公用信息板</span></a>
-                        <a href="javascript:void(0);" @click="button5"><span class="nav-label">AES加密结果查询</span></a>
+                        <a href="javascript:void(0);" @click="button4"><span class="nav-label">AES加密结果查询</span></a>
                         
                         
                         <a href="https://github.com/Archer-Tatsu/MC-2/blob/master/vue81html/collection.md"><span class="nav-label">⭐脚本工具百宝箱⭐</span></a>
@@ -281,44 +280,10 @@
 
                             <h2 style="color: blue;">1.2使用教程</h2>
                             <a href="https://v2raynode.org/clients/">参考教程</a><br>
-                            <br> 
-
-                            <h2 style="color: blue;">1.3订阅链接</h2>
-                            <br>
-                            (需AES输入密码解密， 链接不定期更新，如果订阅链接失效，请微信联系管理员获取最新链接)
-                            <br>
-                            SS订阅链接(适用于v2ray、iOS shadowrocket和clash等多种软件): 
-                            <br>
-                            <div style="color:red;"> <button @click="get_decode('9EnMUU/RXld29zKo3lbPQW8rH5dCv6qIHD6yFFcICAQY8jr/3W5LuOYI0n73dffcBiwh9JhtiDGBb5Ki61W4paRRVJY1b12msBNbr6Sm1E0=')">点击解密</button></div>
-                            <br>clash专用订阅链接
-                            <div style="color:red;"> <button @click="get_decode('9EnMUU/RXld29zKo3lbPQW8rH5dCv6qIHD6yFFcICAQY8jr/3W5LuOYI0n73dffchCRGb5kf+/7WPDqgLjZlrRKrNZ4y8eleshYR3knvfl4=')">点击解密</button></div>
-                            <br>iOS shadowrocket订阅
-                            <div style="color:red;"> <button @click="get_decode('9EnMUU/RXld29zKo3lbPQW8rH5dCv6qIHD6yFFcICAQY8jr/3W5LuOYI0n73dffcIgYqrq8WZCZyhDZhiEte9K3BPAi8hoAT80Z5gGQZBhHSLqXAXgSJ76Eqs2epN2Jd')">点击解密</button></div>
-                            <br><div style="color: red;">{{resdata}}</div>
-
-
                         </div>
                     </div>
 
                     <div id="right-row" class="row" v-if="seen[3]">
-                        <div style="font-size:20px">
-                            <h1>账号信息</h1>
-                            <h2 style="color: blue;">Vultr.com VPS网站</h2>
-                            账号 account@buaamc2.net
-                            <br> 密码 {{resdata}} <button @click="get_decode('XGtvM+FnQBGZEuvuW2NXUg==')">点击解密</button>
-                            <br><br><br><br><br>
-
-                            <h1>常用统计链接</h1>
-                            <h2 style="color: blue;">
-                                <a href="https://docs.qq.com/sheet/DTXBHUHhaTExzRE9o">购置物品登记表 [刘宗亮微信号 aliang302010 ]</a></h2>
-                            <h2 style="color: blue;">
-                                <a href="https://docs.qq.com/sheet/DTmFFS2VrTVRiUUpL?tab=BB08J2">主站论文更新表</a></h2>
-                            <br>
-
-                        </div>
-                    </div>
-
-                    <div id="right-row" class="row" v-if="seen[4]">
                         <div style="font-size:20px">
                             <h1>AES加解密查询</h1>
                             <input class="ui-button-text" style="border:1px solid #378888;border-radius:5px;font-size:18px;" type="text" id="input2"/><br>
@@ -373,7 +338,7 @@
         const App = {
             data() {
                 return {
-                    seen: [true, false, false, false, false],
+                    seen: [true, false, false, false],
                     servers: [],
                     serversLoading: false,
                     serversError: '',
@@ -390,29 +355,24 @@
             methods: {
                 button1(event) {
                     console.log("button1")
-                    this.seen = [true, false, false, false, false]
+                    this.seen = [true, false, false, false]
                     this.resdata="";
                     this.loadp2p();
                 },
                 button2(event) {
                     console.log("button2")
                     this.resdata="";
-                    this.seen = [false, true, false, false, false]
+                    this.seen = [false, true, false, false]
                 },
                 button3(event) {
                     console.log("button3")
                     this.resdata="";
-                    this.seen = [false, false, true, false, false]
+                    this.seen = [false, false, true, false]
                 },
                 button4(event) {
                     console.log("button4")
                     this.resdata="";
-                    this.seen = [false, false, false, true, false]
-                },
-                button5(event) {
-                    console.log("button5")
-                    this.resdata="";
-                    this.seen = [false, false, false, false, true]
+                    this.seen = [false, false, false, true]
                 },
 
                 hello() {
